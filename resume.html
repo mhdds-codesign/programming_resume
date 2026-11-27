@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>پورتفولیو و رزومه حرفه‌ای محدثه عباسی | مهندس نرم‌افزار و طراح UI/UX</title>
+  <meta name="description" content="رزومه و پورتفولیو حرفه‌ای محدثه عباسی — مهندس نرم‌افزار، طراح رابط و تجربه کاربری (UI/UX)، توسعه‌دهنده فول‌استک و متخصص سئو تکنیکال.">
+
+  <!-- Fonts: Vazirmatn (FA), Plus Jakarta Sans (EN), Caveat (Script), Playfair Display (Luxury Brand), Material Symbols (Icons) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       FULL-WIDTH SLIDE DECK PORTFOLIO — MOHADDESEH ABBASI
+       Exact visual language from reference presentation:
+       Periwinkle Blue Canvas | Clean White Slides | Organic CSS Waves | Navy & Sky Accents
+       Zero raw SVG elements — Real high-res images & CSS geometry only
+       ========================================================================== */
+
+    :root {
+      --canvas-top: #7ba0cb;
+      --canvas-mid: #5b84b4;
+      --canvas-bot: #476e9d;
+
+      --slide-bg: #ffffff;
+      --slide-tint: #f4f8fe;
+      --pill-bg: #e7f0fd;
+      --pill-border: #c5dcf9;
+
+      --navy-deep: #0f254d;
+      --navy-main: #18366b;
+      --navy-soft: #2c5597;
+
+      --sky-accent: #3d7bc8;
+      --sky-mid: #7eaee6;
+      --sky-light: #b9d5f8;
+      --sky-pale: #dfecfc;
+
+      --text-main: #11264c;
+      --text-body: #344767;
+      --text-muted: #647797;
+
+      --shadow-slide: 0 24px 55px -12px rgba(12, 30, 64, 0.28);
+      --shadow-box: 0 8px 24px rgba(17, 38, 76, 0.08);
+      --shadow-hover: 0 14px 32px rgba(17, 38, 76, 0.15);
+
+      --radius-slide: 26px;
+      --radius-card: 18px;
+      --radius-sm: 12px;
+      --radius-full: 9999px;
+
+      --font-fa: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+      --font-script: 'Caveat', cursive;
+      --font-serif: 'Playfair Display', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-fa);
+      background: linear-gradient(155deg, var(--canvas-top) 0%, var(--canvas-mid) 50%, var(--canvas-bot) 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.75;
+      min-height: 100vh;
+      padding: 82px 24px 56px 24px;
+      direction: rtl;
+    }
+
+    .en {
+      font-family: var(--font-en);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       STICKY NAVIGATION HEADER
+       ========================================================================== */
+    .top-header {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      width: calc(100% - 32px);
+      max-width: 1100px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 32px rgba(15, 37, 77, 0.16);
+      border-radius: var(--radius-full);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy-deep);
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .nav-brand-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--navy-deep);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover {
+      background: var(--pill-bg);
+      color: var(--navy-deep);
+    }
+
+    .nav-print-btn {
+      background: var(--navy-deep);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-full);
+      padding: 7px 16px;
+      font-family: var(--font-fa);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .nav-print-btn:hover {
+      background: var(--sky-accent);
+    }
+
+    /* ==========================================================================
+       FULL-WIDTH SLIDE STACK CONTAINER
+       ========================================================================== */
+    .slides-stack {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    /* Base Full-Width Slide Card */
+    .slide {
+      width: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #f6faff 65%, #e5effd 100%);
+      border-radius: var(--radius-slide);
+      box-shadow: var(--shadow-slide);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      padding: 46px 56px;
+      position: relative;
+      overflow: hidden;
+      min-height: 450px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      scroll-margin-top: 86px;
+    }
+
+    /* Pure CSS Organic Corner Waves (Zero SVG!) */
+    .css-wave-bl {
+      position: absolute;
+      left: -60px;
+      bottom: -70px;
+      width: 310px;
+      height: 170px;
+      background: var(--sky-light);
+      border-radius: 58% 42% 60% 40% / 55% 65% 35% 45%;
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .css-wave-bl::after {
+      content: '';
+      position: absolute;
+      left: 20px;
+      bottom: -20px;
+      width: 240px;
+      height: 120px;
+      background: var(--navy-deep);
+      border-radius: 45% 55% 50% 50% / 60% 40% 60% 40%;
+      opacity: 0.95;
+    }
+    .css-wave-tr {
+      position: absolute;
+      right: -70px;
+      top: -65px;
+      width: 320px;
+      height: 175px;
+      background: var(--sky-mid);
+      border-radius: 42% 58% 35% 65% / 60% 45% 55% 40%;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .css-wave-tr::after {
+      content: '';
+      position: absolute;
+      right: 30px;
+      top: 10px;
+      width: 220px;
+      height: 110px;
+      background: var(--sky-accent);
+      border-radius: 50% 50% 40% 60% / 45% 55% 45% 55%;
+      opacity: 0.4;
+    }
+
+    .css-wave-br-soft {
+      position: absolute;
+      right: -50px;
+      bottom: -65px;
+      width: 280px;
+      height: 135px;
+      background: var(--sky-pale);
+      border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .css-wave-br-soft::after {
+      content: '';
+      position: absolute;
+      right: 25px;
+      bottom: -15px;
+      width: 190px;
+      height: 85px;
+      background: var(--navy-deep);
+      border-radius: 55% 45% 40% 60% / 60% 40% 60% 40%;
+      opacity: 0.9;
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+    }
+
+    /* Sparkles (Typography based, zero SVG) */
+    .sparkle {
+      position: absolute;
+      color: var(--navy-deep);
+      font-size: 1.5rem;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+    }
+    .sparkle.sky {
+      color: var(--sky-mid);
+      font-size: 1.2rem;
+    }
+
+    /* Common Slide Header */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 3;
+    }
+    .slide-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .slide-title-en {
+      font-family: var(--font-en);
+      font-size: 2.35rem;
+      font-weight: 900;
+      color: var(--navy-deep);
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+    }
+    .slide-title-fa {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sky-accent);
+      background: var(--pill-bg);
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--pill-border);
+    }
+    .slide-line-accent {
+      width: 56px;
+      height: 3.5px;
+      background: var(--navy-deep);
+      border-radius: var(--radius-full);
+    }
+    .heart-doodle {
+      font-family: var(--font-script);
+      font-size: 2.2rem;
+      color: var(--navy-deep);
+      display: inline-block;
+      transform: rotate(10deg);
+      line-height: 1;
+    }
+
+    /* ==========================================================================
+       SLIDE 0: HERO BANNER (Exact match to Top Banner)
+       ========================================================================== */
+    .slide-hero {
+      min-height: 460px;
+      padding: 40px 56px 36px 56px;
+      background: linear-gradient(135deg, #ffffff 0%, #eff5fe 50%, #d2e4fb 100%);
+    }
+
+    .hero-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 3;
+    }
+    .hero-role-label {
+      font-family: var(--font-en);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.25;
+    }
+    .hero-role-sub {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 2.5px solid var(--navy-deep);
+      display: inline-block;
+    }
+    .hero-year-link {
+      font-family: var(--font-en);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--pill-border);
+      transition: all 0.2s ease;
+    }
+    .hero-year-link:hover {
+      background: var(--navy-deep);
+      color: #fff;
+    }
+
+    .hero-display-wrap {
+      text-align: center;
+      position: relative;
+      z-index: 3;
+      margin: 28px 0 24px 0;
+      user-select: none;
+    }
+    .hero-portfolio-word {
+      font-family: var(--font-en);
+      font-size: 8.6rem;
+      font-weight: 900;
+      color: var(--navy-deep);
+      letter-spacing: -5px;
+      line-height: 0.9;
+      text-transform: lowercase;
+      display: inline-block;
+      position: relative;
+    }
+    .hero-script-name {
+      position: absolute;
+      top: 54%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-4deg);
+      font-family: var(--font-script);
+      font-size: 5.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow:
+        -2px -2px 0 var(--sky-accent),
+         2px -2px 0 var(--sky-accent),
+        -2px  2px 0 var(--sky-accent),
+         2px  2px 0 var(--sky-accent),
+         0 8px 20px rgba(15, 37, 77, 0.45);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .hero-script-heart {
+      font-family: var(--font-script);
+      font-size: 3.8rem;
+      color: var(--navy-deep);
+      position: absolute;
+      right: -52px;
+      top: 12px;
+      transform: rotate(14deg);
+      text-shadow: none;
+    }
+
+    .hero-contacts-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 3;
+      padding-top: 18px;
+    }
+    .hero-contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy-deep);
+      font-family: var(--font-en);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .hero-contact-chip:hover {
+      transform: translateY(-2px);
+      color: var(--sky-accent);
+    }
+    .circle-icon-dark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--navy-deep);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(15, 37, 77, 0.22);
+      flex-shrink: 0;
+    }
+    .contact-sep {
+      color: var(--sky-mid);
+      font-size: 1.2rem;
+      opacity: 0.7;
+    }
+
+    /* ==========================================================================
+       SLIDE 1: ABOUT ME
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-paragraph {
+      font-size: 1.08rem;
+      color: var(--text-body);
+      line-height: 2;
+      text-align: justify;
+    }
+    .about-paragraph strong {
+      color: var(--navy-deep);
+      font-weight: 800;
+    }
+    .about-highlights-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .about-pill {
+      background: var(--pill-bg);
+      color: var(--navy-deep);
+      border: 1px solid var(--pill-border);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .about-signature {
+      font-family: var(--font-script);
+      font-size: 2.35rem;
+      color: var(--navy-deep);
+      margin-top: 22px;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.1;
+    }
+    .about-signature-fa {
+      font-family: var(--font-fa);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--sky-accent);
+      direction: rtl;
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    /* Arch / Organic Portrait Frame */
+    .portrait-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .portrait-ring-decor {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      border: 2.5px dashed var(--sky-mid);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .portrait-arch {
+      width: 270px;
+      height: 330px;
+      border-radius: 140px 140px 36px 36px;
+      background: linear-gradient(155deg, #e5effd 0%, #bfd8fa 100%);
+      border: 6px solid #ffffff;
+      box-shadow: 0 20px 44px rgba(15, 37, 77, 0.16);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .portrait-arch:hover {
+      transform: translateY(-4px);
+    }
+    .portrait-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--navy-deep);
+    }
+    .portrait-monogram {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--navy-deep);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(15, 37, 77, 0.25);
+    }
+
+    /* ==========================================================================
+       SLIDE 2 & SLIDE 3: MY SKILLS & EDUCATION (Same Template Layout as Photo)
+       ========================================================================== */
+    .split-with-slogan {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .slogan-sidebar {
+      border-right: 2px solid var(--sky-pale);
+      padding-right: 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .slogan-big-words {
+      font-family: var(--font-en);
+      font-size: 2.75rem;
+      font-weight: 900;
+      color: var(--navy-deep);
+      line-height: 1.15;
+      letter-spacing: -1px;
+    }
+    .slogan-caption-fa {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--sky-accent);
+      margin-top: 12px;
+    }
+
+    /* Circular / Squircle Tool Badges Grid (Like Ps, Ai, Figma, Canva, Id, Ae) */
+    .tools-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+    .tool-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 14px 8px;
+      border-radius: var(--radius-card);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--sky-pale);
+      box-shadow: var(--shadow-box);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tool-tile:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--sky-mid);
+    }
+    .tool-emblem {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en);
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 18px rgba(15, 37, 77, 0.16);
+    }
+    .tool-emblem.round {
+      border-radius: 50%;
+    }
+    .tool-title-en {
+      font-family: var(--font-en);
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+    .tool-sub-fa {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Education Badges Grid (Matching exact same visual style!) */
+    .edu-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .edu-badge-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--pill-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-box);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .edu-badge-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .edu-circle-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-deep), var(--sky-accent));
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en);
+      font-weight: 900;
+      font-size: 1rem;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(15, 37, 77, 0.2);
+    }
+    .edu-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.4;
+    }
+    .edu-place {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--sky-accent);
+      margin-top: 3px;
+    }
+    .edu-year {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       SLIDE 4: MY PROJECTS (Exact layout + 3 featured + All 11 Expandable)
+       ========================================================================== */
+    .proj-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .proj-tab-btn {
+      background: var(--pill-bg);
+      color: var(--navy-deep);
+      border: 1px solid var(--pill-border);
+      padding: 7px 16px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-fa);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .proj-tab-btn:hover, .proj-tab-btn.active {
+      background: var(--navy-deep);
+      color: #ffffff;
+      border-color: var(--navy-deep);
+    }
+
+    .projects-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .project-showcase-card {
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 1px solid var(--sky-pale);
+      box-shadow: var(--shadow-box);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .project-showcase-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--sky-mid);
+    }
+
+    .project-visual-box {
+      height: 195px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      background: var(--navy-deep);
+    }
+    .project-visual-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .project-showcase-card:hover .project-visual-box img {
+      transform: scale(1.05);
+    }
+
+    /* Luxury Navy Brand Card (Style A: First 4 Featured Projects) */
+    .luxury-navy-cover {
+      height: 100%;
+      width: 100%;
+      background: radial-gradient(circle at 30% 25%, #1d3c74 0%, #0d2044 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #f8e7c2;
+      text-align: center;
+      padding: 18px;
+      position: relative;
+    }
+    .luxury-navy-cover::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(248, 231, 194, 0.25);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .luxury-brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .luxury-brand-sub {
+      font-family: var(--font-en);
+      font-size: 0.66rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #b9d5f8;
+      margin-top: 6px;
+    }
+
+    /* Clean Typographic Cover (Style B: Real-Time Chat Blue Editorial Style for remaining 8 projects) */
+    .editorial-cover {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      color: #ffffff;
+      background: linear-gradient(145deg, #1e4b8f 0%, #5c8cc7 100%);
+    }
+    .editorial-cover-big {
+      font-family: var(--font-en);
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+    .editorial-cover-sub {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .project-info-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .project-cat-title {
+      font-family: var(--font-en);
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+    .project-fa-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--sky-accent);
+      margin-top: 4px;
+    }
+    .project-mini-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+    .project-tech-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .tech-chip {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--pill-bg);
+      color: var(--navy-deep);
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+    }
+
+    /* ==========================================================================
+       SLIDE 5: EXPERIENCE (Timeline on Right/Start + Collage Image on Left/End)
+       ========================================================================== */
+    .experience-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .exp-timeline {
+      position: relative;
+      padding-right: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .exp-timeline::before {
+      content: '';
+      position: absolute;
+      right: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 2.5px;
+      background: var(--sky-light);
+      border-radius: 2px;
+    }
+    .exp-item {
+      position: relative;
+    }
+    .exp-dot {
+      position: absolute;
+      right: -28px;
+      top: 7px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--navy-deep);
+      border: 3.5px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 37, 77, 0.25);
+    }
+    .exp-role-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.35;
+    }
+    .exp-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+    .exp-company {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--sky-accent);
+    }
+    .exp-period {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--pill-bg);
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+    }
+    .exp-desc {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      margin-top: 6px;
+      line-height: 1.65;
+    }
+
+    .exp-collage-frame {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .exp-collage-img {
+      width: 100%;
+      max-width: 440px;
+      border-radius: var(--radius-card);
+      box-shadow: 0 20px 44px rgba(15, 37, 77, 0.16);
+      transform: rotate(-1.5deg);
+      border: 5px solid #ffffff;
+      transition: transform 0.35s ease;
+    }
+    .exp-collage-img:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    /* ==========================================================================
+       SLIDE 6: SERVICES & SPECIALIZED CATEGORIES
+       6 CARDS IN 2 ROWS OF 3 — WITH FULL KEY DETAILS UNDER EACH TITLE!
+       ========================================================================== */
+    .services-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .service-detail-card {
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: var(--radius-card);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: right;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .service-detail-card:hover {
+      background: #ffffff;
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--sky-accent);
+    }
+    .service-card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      width: 100%;
+    }
+    .service-icon-square {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--navy-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(15, 37, 77, 0.08);
+      flex-shrink: 0;
+      font-size: 1.6rem;
+      border: 1px solid var(--sky-pale);
+    }
+    .service-detail-card:hover .service-icon-square {
+      background: var(--navy-deep);
+      color: #ffffff;
+    }
+    .service-titles {
+      flex: 1;
+    }
+    .service-name-fa {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.3;
+    }
+    .service-name-en {
+      font-family: var(--font-en);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--sky-accent);
+      margin-top: 2px;
+    }
+
+    .service-list {
+      list-style: none;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .service-list li {
+      font-size: 0.84rem;
+      color: var(--text-body);
+      line-height: 1.55;
+      padding-right: 16px;
+      position: relative;
+    }
+    .service-list li::before {
+      content: '•';
+      position: absolute;
+      right: 0;
+      top: 0;
+      color: var(--sky-accent);
+      font-weight: 900;
+      font-size: 1rem;
+    }
+    .service-list li strong {
+      color: var(--navy-deep);
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       SLIDE 7: LET'S WORK TOGETHER! (Closing Slide)
+       ========================================================================== */
+    .contact-slide-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .contact-huge-title {
+      font-family: var(--font-en);
+      font-size: 3.8rem;
+      font-weight: 900;
+      color: var(--navy-deep);
+      line-height: 1.02;
+      letter-spacing: -1.5px;
+    }
+    .contact-swoosh-bar {
+      width: 180px;
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy-deep), var(--sky-accent));
+      border-radius: var(--radius-full);
+      margin: 16px 0 18px 0;
+    }
+    .contact-persian-pitch {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-body);
+      line-height: 1.8;
+    }
+    .traits-mini-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .trait-tag {
+      background: #ffffff;
+      border: 1px solid var(--pill-border);
+      color: var(--navy-deep);
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .thank-you-line {
+      font-family: var(--font-en);
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--navy-deep);
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-channels-box {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--pill-border);
+      border-radius: var(--radius-card);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-box);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contact-channel-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--navy-deep);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+    }
+    .contact-channel-item:hover {
+      background: var(--pill-bg);
+      transform: translateX(-4px);
+    }
+    .channel-label-fa {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: block;
+    }
+    .channel-val-en {
+      font-family: var(--font-en);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       MODAL FOR PROJECT DETAILS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 37, 77, 0.65);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-slide);
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 34px;
+      position: relative;
+      box-shadow: 0 28px 65px rgba(10, 24, 54, 0.35);
+    }
+    .modal-x {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--pill-bg);
+      color: var(--navy-deep);
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-x:hover {
+      background: var(--navy-deep);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .slide {
+        padding: 36px 28px;
+        min-height: auto;
+      }
+      .hero-portfolio-word {
+        font-size: 6rem;
+      }
+      .hero-script-name {
+        font-size: 4.1rem;
+      }
+      .about-grid,
+      .split-with-slogan,
+      .experience-layout,
+      .contact-slide-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .slogan-sidebar {
+        border-right: none;
+        border-top: 2px solid var(--sky-pale);
+        padding-right: 0;
+        padding-top: 24px;
+      }
+      .tools-icon-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .services-grid-6 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .projects-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 74px 12px 36px 12px;
+      }
+      .top-header {
+        padding: 6px 12px;
+      }
+      .nav-brand span {
+        display: none;
+      }
+      .slide {
+        padding: 28px 20px;
+        border-radius: 20px;
+      }
+      .slide-title-en {
+        font-size: 1.75rem;
+      }
+      .hero-portfolio-word {
+        font-size: 3.9rem;
+        letter-spacing: -2px;
+      }
+      .hero-script-name {
+        font-size: 2.65rem;
+      }
+      .hero-script-heart {
+        font-size: 2.2rem;
+        right: -28px;
+      }
+      .tools-icon-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .edu-grid-4,
+      .projects-grid-4,
+      .services-grid-6 {
+        grid-template-columns: 1fr;
+      }
+      .contact-huge-title {
+        font-size: 2.6rem;
+      }
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .top-header, .proj-filter-bar, .modal-backdrop {
+        display: none !important;
+      }
+      .slide {
+        box-shadow: none !important;
+        border: 1px solid #d7e4f7 !important;
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation Header -->
+  <header class="top-header">
+    <a href="#hero" class="nav-brand">
+      <div class="nav-brand-dot">MA</div>
+      <span>محدثه عباسی</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#hero" class="nav-link">خانه</a>
+      <a href="#about" class="nav-link">درباره من</a>
+      <a href="#skills" class="nav-link">مهارت‌ها</a>
+      <a href="#education" class="nav-link">تحصیلات و مدارک</a>
+      <a href="#projects" class="nav-link">پروژه‌ها</a>
+      <a href="#experience" class="nav-link">سوابق کاری</a>
+      <a href="#services" class="nav-link">تخصص‌ها و خدمات</a>
+      <a href="#contact" class="nav-link">تماس</a>
+    </nav>
+
+    <button class="nav-print-btn" onclick="window.print()">
+      <span class="material-symbols-outlined" style="font-size:18px;">print</span>
+      <span>چاپ / PDF</span>
+    </button>
+  </header>
+
+  <!-- Full-Width Slide Stack -->
+  <main class="slides-stack">
+
+    <!-- ==================================================================
+         SLIDE 0: HERO PORTFOLIO BANNER
+         ================================================================== -->
+    <section class="slide slide-hero" id="hero">
+      <div class="css-wave-bl"></div>
+      <div class="css-wave-tr"></div>
+      <span class="sparkle" style="top: 38px; left: 260px;">✦</span>
+      <span class="sparkle sky" style="top: 120px; left: 110px;">✦</span>
+      <span class="sparkle" style="bottom: 110px; right: 90px;">✦</span>
+
+      <!-- Top Row -->
+      <div class="hero-top-meta">
+        <div>
+          <div class="hero-role-label">Software Engineer &amp; UI/UX Designer</div>
+          <div class="hero-role-sub">مهندس نرم‌افزار، طراح رابط کاربری و توسعه‌دهنده وب</div>
+        </div>
+        <a href="#projects" class="hero-year-link">
+          <span>2026 Portfolio</span>
+          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+        </a>
+      </div>
+
+      <!-- Giant Portfolio + Cursive Overlay -->
+      <div class="hero-display-wrap">
+        <div class="hero-portfolio-word">
+          portfolio
+          <div class="hero-script-name">
+            Mohaddeseh Abbasi
+            <span class="hero-script-heart">♡</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Contact Bar -->
+      <div class="hero-contacts-strip">
+        <a href="tel:09046020083" class="hero-contact-chip">
+          <span class="circle-icon-dark"><span class="material-symbols-outlined" style="font-size:18px;">call</span></span>
+          <span>09046020083</span>
+        </a>
+        <span class="contact-sep">|</span>
+        <a href="mailto:mhdds.abbasi@gmail.com" class="hero-contact-chip">
+          <span class="circle-icon-dark"><span class="material-symbols-outlined" style="font-size:18px;">mail</span></span>
+          <span>mhdds.abbasi@gmail.com</span>
+        </a>
+        <span class="contact-sep">|</span>
+        <a href="https://github.com/mhdds-codesign" target="_blank" rel="noopener" class="hero-contact-chip">
+          <span class="circle-icon-dark"><span class="material-symbols-outlined" style="font-size:18px;">code</span></span>
+          <span>github.com/mhdds-codesign</span>
+        </a>
+        <span class="contact-sep">|</span>
+        <a href="https://t.me/mhdds_abbasi" target="_blank" rel="noopener" class="hero-contact-chip">
+          <span class="circle-icon-dark"><span class="material-symbols-outlined" style="font-size:18px;">send</span></span>
+          <span>@mhdds_abbasi</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SLIDE 1: ABOUT ME
+         ================================================================== -->
+    <section class="slide" id="about">
+      <div class="css-wave-br-soft" style="opacity: 0.25;"></div>
+      <span class="sparkle sky" style="top: 42px; left: 64px;">✦</span>
+
+      <div class="slide-header">
+        <div class="slide-title-wrap">
+          <h2 class="slide-title-en">About Me</h2>
+          <span class="heart-doodle">♡</span>
+          <span class="slide-title-fa">درباره من</span>
+        </div>
+      </div>
+
+      <div class="slide-inner about-grid">
+        <div>
+          <p class="about-paragraph">
+            سلام! من <strong>محدثه عباسی</strong> هستم؛ کارشناس مهندسی کامپیوتر و دانشجوی مقطع <strong>کارشناسی ارشد مهندسی و علم کامپیوتر دانشگاه بیرجند</strong>.
+            تخصص اصلی من تلفیق خلاقیت در <strong>طراحی هویت بصری، دیزاین سیستم‌ها و رابط کاربری (UI/UX)</strong> با مهندسی دقیق و اصولی در <strong>توسعه فول‌استک وب (Vue 3، Python FastAPI، PHP/Laravel، وردپرس)</strong> است.
+            علاوه بر این، تجربه اجرایی در <strong>سئو تکنیکال، معماری پایگاه‌داده (MySQL Stored Procedures)، ادغام مدل‌های هوش مصنوعی و استقرار کانتینری Docker</strong> دارم تا محصولاتی زیبا، سریع و مقیاس‌پذیر خلق کنم.
+          </p>
+
+          <div class="about-highlights-pills">
+            <span class="about-pill"><span class="material-symbols-outlined" style="font-size:17px;">verified</span>+۱۲ پروژه و مخزن فعال</span>
+            <span class="about-pill"><span class="material-symbols-outlined" style="font-size:17px;">workspace_premium</span>+۴ سال تجربه طراحی و کدنویسی</span>
+            <span class="about-pill"><span class="material-symbols-outlined" style="font-size:17px;">layers</span>تسلط تلفیقی بر UI/UX و مهندسی نرم‌افزار</span>
+          </div>
+
+          <div class="about-signature">
+            Let's create something amazing!
+            <div class="about-signature-fa">بیایید محصولاتی شگفت‌انگیز و ماندگار بسازیم!</div>
+          </div>
+        </div>
+
+        <!-- Arch-shaped Portrait Area (Supports real photo drop/upload) -->
+        <div class="portrait-area">
+          <div class="portrait-ring-decor"></div>
+          <label class="portrait-arch" title="برای قرار دادن عکس پرتره خود کلیک کنید">
+              <div class="portrait-placeholder" id="portraitPlaceholder">
+              <div class="portrait-monogram">MA</div>
+              <div style="font-weight: 800; font-size: 1rem;">محدثه عباسی</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">Software Engineer &amp; UI/UX</div>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SLIDE 2: MY SKILLS (Exact Style: Circular Tool Logos + Bold Slogan)
+         ================================================================== -->
+    <section class="slide" id="skills">
+      <div class="css-wave-bl" style="opacity: 0.3;"></div>
+      <span class="sparkle" style="top: 38px; left: 52px;">✦</span>
+      <span class="sparkle sky" style="bottom: 42px; left: 260px;">✦</span>
+
+      <div class="slide-header">
+        <div class="slide-title-wrap">
+          <h2 class="slide-title-en">My Skills</h2>
+          <span class="slide-line-accent"></span>
+          <span class="slide-title-fa">ابزارها و تکنولوژی‌ها</span>
+        </div>
+      </div>
+
+      <div class="slide-inner split-with-slogan">
+        <!-- 10 Iconic Badges in Clean 5x2 Grid (Like Ps, Ai, Figma...) -->
+        <div class="tools-icon-grid">
+          <div class="tool-tile">
+            <div class="tool-emblem" style="background: linear-gradient(135deg, #f24e1e, #a259ff);">Fg</div>
+            <div class="tool-title-en">Figma</div>
+            <div class="tool-sub-fa">UI/UX &amp; Systems</div>
+          </div>
+          <div class="tool-tile">
+            <div class="tool-emblem" style="background: linear-gradient(135deg, #001e36, #31a8ff);">Ps</div>
+            <div class="tool-title-en">Photoshop</div>
+            <div class="tool-sub-fa">طراحی گرافیک</div>
+          </div>
+          <div class="tool-tile">
+            <div class="tool-emblem" style="background: linear-gradient(135deg, #330000, #ff9a00);">Ai</div>
+            <div class="tool-title-en">Illustrator</div>
+            <div class="tool-sub-fa">هویت بصری</div>
+          </div>
+          <div class="tool-tile">
+            <div class="tool-emblem round" style="background: linear-gradient(135deg, #42b883, #35495e);">Vue</div>
+            <div class="tool-title-en">Vue.js 3</div>
+            <div class="tool-sub-fa">فرانت‌اند مدرن</div>
+          </div>
+          <div class="tool-tile">
+            <div class="tool-emblem round" style="background: linear-gradient(135deg, #059669, #009688);">Py</div>
+            <div class="tool-title-en">FastAPI</div>
+            <div class="tool-sub-fa">بک‌اند و وب‌سوکت</div>
+          </div>
+          <div class="tool-tile">
+            <div class="tool-emblem round" style="background: linear-gradient(135deg, #10b981, #047857);">SEO</div>
+            <div class="tool-title-en">Tech SEO</div>
+            <div class="tool-sub-fa">GA4 &amp; GSC</div>
+          </div>
+          <div class="tool-tile">
+            <div class="tool-emblem" style="background: linear-gradient(135deg, #00758f, #f29111);">SQL</div>
+            <div class="tool-title-en">MySQL 8</div>
+            <div class="tool-sub-fa">Stored Procs</div>
+          </div>
+          <div class="tool-tile">
+            <div class="tool-emblem round" style="background: linear-gradient(135deg, #4f46e5, #7c3aed);">AI</div>
+            <div class="tool-title-en">DeepSeek</div>
+            <div class="tool-sub-fa">هوش مصنوعی</div>
+          </div>
+          <div class="tool-tile">
+            <div class="tool-emblem" style="background: linear-gradient(135deg, #0284c7, #0369a1);">Dk</div>
+            <div class="tool-title-en">Docker</div>
+            <div class="tool-sub-fa">دوآپس و لینوکس</div>
+          </div>
+          <div class="tool-tile">
+            <div class="tool-emblem round" style="background: linear-gradient(135deg, #21759b, #1d4ed8);">WP</div>
+            <div class="tool-title-en">WordPress</div>
+            <div class="tool-sub-fa">PHP &amp; Laravel</div>
+          </div>
+        </div>
+
+        <!-- Bold Slogan Sidebar (Like "Design Create Inspire" in photo) -->
+        <div class="slogan-sidebar">
+          <div class="slogan-big-words">Design<br>Create<br>Inspire</div>
+          <div class="slogan-caption-fa">جزئیات دقیق هر ۶ حوزه تخصصی در بخش خدمات درج شده است</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SLIDE 3: EDUCATION & CERTIFICATES (Same clean slide template!)
+         ================================================================== -->
+    <section class="slide" id="education">
+      <div class="css-wave-tr" style="opacity: 0.25;"></div>
+      <span class="sparkle sky" style="bottom: 40px; left: 60px;">✦</span>
+
+      <div class="slide-header">
+        <div class="slide-title-wrap">
+          <h2 class="slide-title-en">Education &amp; Certificates</h2>
+          <span class="slide-line-accent"></span>
+          <span class="slide-title-fa">مدارک دانشگاهی و گواهینامه‌ها</span>
+        </div>
+      </div>
+
+      <div class="slide-inner split-with-slogan">
+        <div class="edu-grid-4">
+          <div class="edu-badge-card">
+            <div class="edu-circle-badge">
+              <span>MSc</span>
+              <span style="font-size:0.65rem; opacity:0.85;">۱۴۰۵</span>
+            </div>
+            <div>
+              <div class="edu-title">کارشناسی ارشد مهندسی و علم کامپیوتر (گرایش نرم‌افزار)</div>
+              <div class="edu-place">دانشگاه بیرجند</div>
+              <div class="edu-year">آغاز تحصیل از سال ۱۴۰۵</div>
+            </div>
+          </div>
+
+          <div class="edu-badge-card">
+            <div class="edu-circle-badge">
+              <span>BSc</span>
+              <span style="font-size:0.65rem; opacity:0.85;">۱۴۰۱-۰۵</span>
+            </div>
+            <div>
+              <div class="edu-title">کارشناسی مهندسی کامپیوتر (گرایش نرم‌افزار و هوش مصنوعی)</div>
+              <div class="edu-place">دانشگاه بزرگمهر قائنات</div>
+              <div class="edu-year">سال ۱۴۰۱ تا ۱۴۰۵</div>
+            </div>
+          </div>
+
+          <div class="edu-badge-card">
+            <div class="edu-circle-badge" style="background: linear-gradient(135deg, #1b4d89, #3d7bc8);">
+              <span>ICDL</span>
+            </div>
+            <div>
+              <div class="edu-title">گواهینامه مهارت‌های هفتگانه بین‌المللی ICDL</div>
+              <div class="edu-place">مدرک رسمی و معتبر مهارت‌های رایانه‌ای</div>
+              <div class="edu-year">کاربردی و عملی</div>
+            </div>
+          </div>
+
+          <div class="edu-badge-card">
+            <div class="edu-circle-badge" style="background: linear-gradient(135deg, #21579c, #5c8cc7);">
+              <span>ENG</span>
+            </div>
+            <div>
+              <div class="edu-title">مدرک دیپلم زبان انگلیسی تخصصی</div>
+              <div class="edu-place">آموزشگاه زبان امام رضا (ع)</div>
+              <div class="edu-year">تسلط به مکاتبات و متون تخصصی نرم‌افزار</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slogan-sidebar">
+          <div class="slogan-big-words">Learn<br>Build<br>Excel</div>
+          <div class="slogan-caption-fa">پشتوانه آکادمیک و مدارک معتبر</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SLIDE 4: MY PROJECTS (4 Featured Cards + Toggle to All 12 Projects)
+         ================================================================== -->
+    <section class="slide" id="projects">
+      <div class="css-wave-bl" style="opacity: 0.25;"></div>
+      <span class="sparkle" style="top: 38px; left: 52px;">✦</span>
+
+      <div class="slide-header">
+        <div class="slide-title-wrap">
+          <h2 class="slide-title-en">My Projects</h2>
+          <span class="slide-title-fa">پروژه‌ها و نمونه‌کارها</span>
+        </div>
+
+        <div class="proj-filter-bar">
+          <button class="proj-tab-btn active" onclick="toggleProjects('featured', this)">منتخب (۴ پروژه)</button>
+          <button class="proj-tab-btn" onclick="toggleProjects('all', this)">نمایش کامل همه پروژه‌ها (۱۲)</button>
+        </div>
+      </div>
+
+      <div class="slide-inner">
+        <div class="projects-grid-4" id="projectsGrid">
+
+          <!-- 1. پورتفولیو گرافیک (Featured #1 — Luxury Navy Style) -->
+          <article class="project-showcase-card proj-item featured" onclick="openModal('design')">
+            <div class="project-visual-box">
+              <div class="luxury-navy-cover">
+                <span class="material-symbols-outlined" style="font-size: 36px; color: #b9d5f8; margin-bottom: 8px;">palette</span>
+                <div class="luxury-brand-title">Design Gallery</div>
+                <div class="luxury-brand-sub">Visual Identity &amp; UI</div>
+              </div>
+            </div>
+            <div class="project-info-body">
+              <div>
+                <div class="project-cat-title">Graphic &amp; Brand Design</div>
+                <div class="project-fa-title">پورتفولیو و گالری طراحی گرافیک</div>
+                <p class="project-mini-desc">گالری تعاملی نمونه‌کارهای هویت بصری، لوگو، پوسترهای نمایشگاهی و پروتوتایپ‌ها</p>
+              </div>
+              <div class="project-tech-pills">
+                <span class="tech-chip">Framer</span>
+                <span class="tech-chip">Figma</span>
+                <span class="tech-chip">GitHub Pages</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. سامانه سالن زیبایی (Featured #2 — Luxury Navy Style) -->
+          <article class="project-showcase-card proj-item featured" onclick="openModal('beauty')">
+            <div class="project-visual-box">
+              <div class="luxury-navy-cover">
+                <span class="material-symbols-outlined" style="font-size: 36px; color: #b9d5f8; margin-bottom: 8px;">spa</span>
+                <div class="luxury-brand-title">Beauty Saloon</div>
+                <div class="luxury-brand-sub">Booking &amp; Management</div>
+              </div>
+            </div>
+            <div class="project-info-body">
+              <div>
+                <div class="project-cat-title">Full-Stack Web &amp; Booking</div>
+                <div class="project-fa-title">سامانه مدیریت و نوبت‌دهی سالن زیبایی</div>
+                <p class="project-mini-desc">معماری Decoupled، احراز هویت دوسطحی، جلوگیری از تداخل ساعت پرسنل و داشبورد تحلیلی</p>
+              </div>
+              <div class="project-tech-pills">
+                <span class="tech-chip">Vue 3</span>
+                <span class="tech-chip">FastAPI</span>
+                <span class="tech-chip">Docker</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. پرده‌فروشی (Featured #3 — Luxury Navy Style) -->
+          <article class="project-showcase-card proj-item featured" onclick="openModal('curtain')">
+            <div class="project-visual-box">
+              <div class="luxury-navy-cover">
+                <span class="material-symbols-outlined" style="font-size: 36px; color: #b9d5f8; margin-bottom: 8px;">curtains</span>
+                <div class="luxury-brand-title">Jahed Curtains</div>
+                <div class="luxury-brand-sub">E-Commerce &amp; Smart Sizing</div>
+              </div>
+            </div>
+            <div class="project-info-body">
+              <div>
+                <div class="project-cat-title">React 18 &amp; Laravel 11</div>
+                <div class="project-fa-title">فروشگاه و مدیریت پرده‌سرای جاهد</div>
+                <p class="project-mini-desc">فروش آنلاین پرده با محاسبه‌گر هوشمند متراژ، تم روشن/تاریک قوسی و پنل مدیریت جامع</p>
+              </div>
+              <div class="project-tech-pills">
+                <span class="tech-chip">React 18</span>
+                <span class="tech-chip">Laravel 11</span>
+                <span class="tech-chip">Docker</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. سامانه DBCLINIC (Featured #4 — Luxury Navy Style) -->
+          <article class="project-showcase-card proj-item featured" onclick="openModal('clinic')">
+            <div class="project-visual-box">
+              <div class="luxury-navy-cover">
+                <span class="material-symbols-outlined" style="font-size: 36px; color: #b9d5f8; margin-bottom: 8px;">medical_services</span>
+                <div class="luxury-brand-title">Clinic DB</div>
+                <div class="luxury-brand-sub">24 MySQL Stored Procedures</div>
+              </div>
+            </div>
+            <div class="project-info-body">
+              <div>
+                <div class="project-cat-title">Database &amp; Backend</div>
+                <div class="project-fa-title">سامانه مدیریت درمانگاه (Clinic DB)</div>
+                <p class="project-mini-desc">پرونده الکترونیک بیمار، مدیریت ویزیت و ۲۴ رویه ذخیره‌شده بهینه در MySQL 8.4</p>
+              </div>
+              <div class="project-tech-pills">
+                <span class="tech-chip">MySQL 8.4</span>
+                <span class="tech-chip">PHP 8.2</span>
+                <span class="tech-chip">Docker</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. کتابفروشی OrbitBook (Extra — Blue Editorial Style) -->
+          <article class="project-showcase-card proj-item extra" style="display:none;" onclick="openModal('orbitbook')">
+            <div class="project-visual-box">
+              <div class="editorial-cover">
+                <div class="editorial-cover-big">ORBITBOOK<br>STORE</div>
+                <div class="editorial-cover-sub">Vue 3 &amp; FastAPI Bookshop</div>
+              </div>
+            </div>
+            <div class="project-info-body">
+              <div>
+                <div class="project-cat-title">UI/UX &amp; E-Commerce App</div>
+                <div class="project-fa-title">سامانه فروشگاهی کتاب OrbitBook</div>
+                <p class="project-mini-desc">فروش کتاب و مدیریت سفارشات با مرتب‌سازی الفبایی فارسی، قیمت تومانی و تاریخ شمسی</p>
+              </div>
+              <div class="project-tech-pills">
+                <span class="tech-chip">Vue 3</span>
+                <span class="tech-chip">SQLAlchemy</span>
+                <span class="tech-chip">FastAPI</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. سامانه پزشکی با هوش مصنوعی برای ویندوز (Extra — Blue Editorial Style) -->
+          <article class="project-showcase-card proj-item extra" style="display:none;" onclick="openModal('medical')">
+            <div class="project-visual-box">
+              <div class="editorial-cover">
+                <div class="editorial-cover-big">MEDICAL<br>AI ASSISTANT</div>
+                <div class="editorial-cover-sub">DeepSeek AI &amp; Windows PyQt5</div>
+              </div>
+            </div>
+            <div class="project-info-body">
+              <div>
+                <div class="project-cat-title">Artificial Intelligence &amp; Windows</div>
+                <div class="project-fa-title">دستیار هوشمند پزشکی و پایش سلامت</div>
+                <p class="project-mini-desc">نرم‌افزار ویندوز تحلیل علائم بالینی با هوش مصنوعی DeepSeek، پایش BMI و یادآور دارو</p>
+              </div>
+              <div class="project-tech-pills">
+                <span class="tech-chip">DeepSeek AI</span>
+                <span class="tech-chip">PyQt5</span>
+                <span class="tech-chip">MySQL</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. سایت ICPC (Extra — Blue Editorial Style) -->
+          <article class="project-showcase-card proj-item extra" style="display:none;" onclick="openModal('icpc')">
+            <div class="project-visual-box">
+              <div class="editorial-cover">
+                <div class="editorial-cover-big">ICPC<br>PORTAL</div>
+                <div class="editorial-cover-sub">icpc.buqaen.ac.ir</div>
+              </div>
+            </div>
+            <div class="project-info-body">
+              <div>
+                <div class="project-cat-title">Event &amp; Competition Web</div>
+                <div class="project-fa-title">پرتال رسمی مسابقات ICPC دانشگاه بزرگمهر</div>
+                <p class="project-mini-desc">ثبت‌نام آنلاین تیم‌ها، معرفی اسپانسرها و اطلاع‌رسانی زمان‌بندی مسابقات کشوری</p>
+              </div>
+              <div class="project-tech-pills">
+                <span class="tech-chip">WordPress</span>
+                <span class="tech-chip">PHP</span>
+                <span class="tech-chip">UI/UX</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. سایت CTF (Extra — Blue Editorial Style) -->
+          <article class="project-showcase-card proj-item extra" style="display:none;" onclick="openModal('ctf')">
+            <div class="project-visual-box">
+              <div class="editorial-cover">
+                <div class="editorial-cover-big">CAPTURE<br>THE FLAG</div>
+                <div class="editorial-cover-sub">ctf.buqaen.ac.ir</div>
+              </div>
+            </div>
+            <div class="project-info-body">
+              <div>
+                <div class="project-cat-title">Cyber Security Event</div>
+                <div class="project-fa-title">سایت مسابقات امنیت شبکه CTF بزرگمهر</div>
+                <p class="project-mini-desc">طراحی با تم سایبرپانک تیره، مدیریت ثبت‌نام و چالش‌های امنیت سایبری</p>
+              </div>
+              <div class="project-tech-pills">
+                <span class="tech-chip">WordPress</span>
+                <span class="tech-chip">Cyber UI</span>
+                <span class="tech-chip">PHP</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. سایت فروشگاهی مصالح فروشی غیر فعال (Extra — Blue Editorial Style) -->
+          <article class="project-showcase-card proj-item extra" style="display:none;" onclick="openModal('tous')">
+            <div class="project-visual-box">
+              <div class="editorial-cover">
+                <div class="editorial-cover-big">TOUS<br>STORE</div>
+                <div class="editorial-cover-sub">WooCommerce (غیر فعال)</div>
+              </div>
+            </div>
+            <div class="project-info-body">
+              <div>
+                <div class="project-cat-title">E-Commerce &amp; SEO (غیر فعال)</div>
+                <div class="project-fa-title">فروشگاه اینترنتی مصالح‌فروشی توس</div>
+                <p class="project-mini-desc">فروشگاه آنلاین با کاتالوگ متریال، استعلام قیمت، سبد خرید و بهینه‌سازی سئو</p>
+              </div>
+              <div class="project-tech-pills">
+                <span class="tech-chip">WordPress</span>
+                <span class="tech-chip">WooCommerce</span>
+                <span class="tech-chip">SEO</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10. پروژه Real-Time Chat (Extra — Blue Editorial Style) -->
+          <article class="project-showcase-card proj-item extra" style="display:none;" onclick="openModal('chat')">
+            <div class="project-visual-box">
+              <div class="editorial-cover">
+                <div class="editorial-cover-big">REAL-TIME<br>CHAT</div>
+                <div class="editorial-cover-sub">Full-Duplex WebSockets</div>
+              </div>
+            </div>
+            <div class="project-info-body">
+              <div>
+                <div class="project-cat-title">WebSockets &amp; Streaming</div>
+                <div class="project-fa-title">سامانه چت بلادرنگ آنلاین</div>
+                <p class="project-mini-desc">اتاق‌های خصوصی رمزدار، استریم و آپلود فایل‌های چندرسانه‌ای با پایتون</p>
+              </div>
+              <div class="project-tech-pills">
+                <span class="tech-chip">Python</span>
+                <span class="tech-chip">WebSockets</span>
+                <span class="tech-chip">Docker</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 11. پروژه وب‌سوکت ویندوز (سوکت TCP) (Extra — Blue Editorial Style) -->
+          <article class="project-showcase-card proj-item extra" style="display:none;" onclick="openModal('socket')">
+            <div class="project-visual-box">
+              <div class="editorial-cover">
+                <div class="editorial-cover-big">TCP SOCKET<br>MESSENGER</div>
+                <div class="editorial-cover-sub">Windows Desktop App</div>
+              </div>
+            </div>
+            <div class="project-info-body">
+              <div>
+                <div class="project-cat-title">Networking &amp; Desktop</div>
+                <div class="project-fa-title">پیام‌رسان ویندوز با سوکت‌های TCP</div>
+                <p class="project-mini-desc">انتقال امن فایل‌های باینری، چندنخی (Multi-Threading) و اتاق‌های مجزای گفتگو</p>
+              </div>
+              <div class="project-tech-pills">
+                <span class="tech-chip">TCP/IP</span>
+                <span class="tech-chip">Tkinter</span>
+                <span class="tech-chip">Python</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 12. پروژه داده‌کاوی (Extra — Blue Editorial Style) -->
+          <article class="project-showcase-card proj-item extra" style="display:none;" onclick="openModal('datamining')">
+            <div class="project-visual-box">
+              <div class="editorial-cover">
+                <div class="editorial-cover-big">DATA<br>MINING</div>
+                <div class="editorial-cover-sub">ML &amp; Academic Analytics</div>
+              </div>
+            </div>
+            <div class="project-info-body">
+              <div>
+                <div class="project-cat-title">AI &amp; Data Mining</div>
+                <div class="project-fa-title">تحلیل داده‌کاوی عملکرد دانشجویان</div>
+                <p class="project-mini-desc">مدل‌سازی آماری و یادگیری ماشین برای پیش‌بینی نرخ افت و ارتقای تحصیلی</p>
+              </div>
+              <div class="project-tech-pills">
+                <span class="tech-chip">Data Mining</span>
+                <span class="tech-chip">Python ML</span>
+                <span class="tech-chip">Regression</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SLIDE 5: EXPERIENCE (Timeline + Real Generated Portfolio Collage)
+         ================================================================== -->
+    <section class="slide" id="experience">
+      <div class="css-wave-tr" style="opacity: 0.25;"></div>
+      <span class="sparkle sky" style="bottom: 38px; left: 56px;">✦</span>
+
+      <div class="slide-header">
+        <div class="slide-title-wrap">
+          <h2 class="slide-title-en">Experience</h2>
+          <span class="slide-line-accent"></span>
+          <span class="slide-title-fa">سوابق شغلی و حرفه‌ای</span>
+        </div>
+      </div>
+
+      <div class="slide-inner experience-layout">
+        <!-- Vertical Timeline -->
+        <div class="exp-timeline">
+          <div class="exp-item">
+            <div class="exp-dot"></div>
+            <div class="exp-role-title">طراح گرافیک و مسئول اداری</div>
+            <div class="exp-meta-row">
+              <span class="exp-company">مرکز نوآوری افق دانشگاه بزرگمهر</span>
+              <span class="exp-period">1402 – 1404</span>
+            </div>
+            <p class="exp-desc">طراحی هویت بصری استارتاپ‌ها و واحدهای فناور، طراحی پوسترها و بنرهای همایش‌ها و مدیریت فرآیندهای اداری و مستندسازی پروژه‌ها.</p>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-dot"></div>
+            <div class="exp-role-title">طراح گرافیک و تبلیغات</div>
+            <div class="exp-meta-row">
+              <span class="exp-company">شرکت چاپ و تبلیغات پاییزان</span>
+              <span class="exp-period">1401 – اکنون</span>
+            </div>
+            <p class="exp-desc">طراحی کاتالوگ، بروشور، بیلبورد و بسته‌بندی، مشاوره هویت برند به کسب‌وکارها و نظارت بر استانداردهای رنگ و خروجی چاپخانه.</p>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-dot"></div>
+            <div class="exp-role-title">طراح UI/UX و توسعه‌دهنده وب</div>
+            <div class="exp-meta-row">
+              <span class="exp-company">پروژه‌های آزاد و فریلنسری</span>
+              <span class="exp-period">1400 – اکنون</span>
+            </div>
+            <p class="exp-desc">طراحی وایرفریم و پروتوتایپ در Figma، توسعه وب‌سایت‌ها با Vue 3 و وردپرس، بهینه‌سازی Core Web Vitals، سئو تکنیکال و پشتیبانی امنیتی.</p>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-dot"></div>
+            <div class="exp-role-title">کارآموز برنامه‌نویسی و طراحی وب</div>
+            <div class="exp-meta-row">
+              <span class="exp-company">شرکت فناوری رابو</span>
+              <span class="exp-period">1401</span>
+            </div>
+            <p class="exp-desc">مشارکت در تست و عیب‌یابی ماژول‌های نرم‌افزاری با Git و تدریس مقدماتی برنامه‌نویسی و نگارش جزوات آموزشی.</p>
+          </div>
+        </div>
+
+        <!-- Collage Image generated in Behance Style -->
+        <div class="exp-collage-frame">
+          <img class="exp-collage-img" src=assets/exp_collage.jpg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SLIDE 6: SERVICES (6 CARDS IN 2 ROWS OF 3 — WITH DETAILED SKILLS!)
+         Separated:
+         1. UI/UX & Brand Design
+         2. Frontend, Backend & Desktop
+         3. Technical SEO & Analytics (Separate!)
+         4. Database Engineering (Separated from DevOps/AI!)
+         5. Artificial Intelligence & Data Mining (Separated from DevOps/DB!)
+         6. DevOps & Cloud Servers (Separate!)
+         ================================================================== -->
+    <section class="slide" id="services">
+      <div class="css-wave-bl" style="opacity: 0.28;"></div>
+      <span class="sparkle" style="top: 38px; left: 52px;">✦</span>
+
+      <div class="slide-header">
+        <div class="slide-title-wrap">
+          <h2 class="slide-title-en">Services &amp; Expertise</h2>
+          <span class="slide-line-accent"></span>
+          <span class="slide-title-fa">تخصص‌های شش‌گانه و خدمات</span>
+        </div>
+      </div>
+
+      <div class="slide-inner services-grid-6">
+        
+        <!-- 1. UI/UX & Visual Identity -->
+        <div class="service-detail-card">
+          <div class="service-card-top">
+            <div class="service-icon-square"><span class="material-symbols-outlined">design_services</span></div>
+            <div class="service-titles">
+              <div class="service-name-fa">طراحی هویت بصری و UI/UX</div>
+              <div class="service-name-en">UI/UX &amp; Graphic Design</div>
+            </div>
+          </div>
+          <ul class="service-list">
+            <li><strong>Figma &amp; Framer:</strong> دیزاین سیستم‌ها، وایرفریمینگ، پروتوتایپ تعاملی و Micro-interactions</li>
+            <li><strong>Adobe Suite:</strong> مسلط به Photoshop، Illustrator، CorelDraw و Adobe Premiere</li>
+            <li><strong>اقلام تبلیغاتی و چاپ:</strong> طراحی برندینگ، لوگو، کاتالوگ، بیلبورد و نظارت پیش‌ازچاپ</li>
+          </ul>
+        </div>
+
+        <!-- 2. Frontend, Backend & Desktop -->
+        <div class="service-detail-card">
+          <div class="service-card-top">
+            <div class="service-icon-square"><span class="material-symbols-outlined">terminal</span></div>
+            <div class="service-titles">
+              <div class="service-name-fa">توسعه فرانت‌اند، بک‌اند و دسکتاپ</div>
+              <div class="service-name-en">Full-Stack &amp; Desktop</div>
+            </div>
+          </div>
+          <ul class="service-list">
+            <li><strong>فرانت‌اند مدرن:</strong> Vue.js 3، React.js (Basic)، JavaScript، CSS3، Tailwind CSS، Bootstrap و طراحی Mobile-First</li>
+            <li><strong>بک‌اند و وب‌سوکت:</strong> Python 3.10+، FastAPI، PHP، Laravel، ارتباطات بلادرنگ WebSockets (Full-Duplex) و WordPress/WooCommerce</li>
+            <li><strong>نرم‌افزار دسکتاپ:</strong> توسعه اپلیکیشن‌های ویندوز با PyQt5، Tkinter و سوکت‌های TCP/IP</li>
+          </ul>
+        </div>
+
+        <!-- 3. Technical SEO & Analytics (SEPARATE PER USER REQUEST #1) -->
+        <div class="service-detail-card">
+          <div class="service-card-top">
+            <div class="service-icon-square"><span class="material-symbols-outlined">query_stats</span></div>
+            <div class="service-titles">
+              <div class="service-name-fa">سئو تکنیکال و تحلیل جستجو</div>
+              <div class="service-name-en">Technical SEO &amp; Analytics</div>
+            </div>
+          </div>
+          <ul class="service-list">
+            <li><strong>Google Search Console (سرچ کنسول):</strong> مانیتورینگ وضعیت ایندکس، رفع خطاهای Crawlability و بررسی نرخ کلیک</li>
+            <li><strong>Google Analytics (GA4 / گوگل آنالیتیکس):</strong> تحلیل رفتار کاربران، ردیابی رویدادها و گزارش‌دهی ترافیک ارگانیک</li>
+            <li><strong>تحقیق کلمات کلیدی (Keyword Research):</strong> استراتژی محتوا، خوشه‌بندی کلمات کلیدی و بهینه‌سازی On-Page</li>
+            <li><strong>سئو فنی و سرعت:</strong> بهبود Core Web Vitals (LCP, INP, CLS)، ساختار Sitemap.xml، Robots.txt و Schema Markup</li>
+          </ul>
+        </div>
+
+        <!-- 4. Database Engineering (SEPARATED PER USER REQUEST #2) -->
+        <div class="service-detail-card">
+          <div class="service-card-top">
+            <div class="service-icon-square"><span class="material-symbols-outlined">database</span></div>
+            <div class="service-titles">
+              <div class="service-name-fa">مهندسی و معماری پایگاه‌داده</div>
+              <div class="service-name-en">Database Engineering</div>
+            </div>
+          </div>
+          <ul class="service-list">
+            <li><strong>MySQL 8.4 پیشرفته:</strong> طراحی و پیاده‌سازی رویه‌های ذخیره‌شده (۲۴ Stored Procedures در سامانه کلینیک) و Views</li>
+            <li><strong>SQLite و ORM:</strong> کار با SQLAlchemy ORM و اعتبارسنجی داده‌ها با Pydantic v2</li>
+            <li><strong>بهینه‌سازی داده:</strong> مدل‌سازی E-R، نرمال‌سازی جداول، کلیدهای خارجی آبشاری و ایندکس‌گذاری سریع</li>
+          </ul>
+        </div>
+
+        <!-- 5. Artificial Intelligence & Data Mining (SEPARATED PER USER REQUEST #2) -->
+        <div class="service-detail-card">
+          <div class="service-card-top">
+            <div class="service-icon-square"><span class="material-symbols-outlined">neurology</span></div>
+            <div class="service-titles">
+              <div class="service-name-fa">هوش مصنوعی و داده‌کاوی</div>
+              <div class="service-name-en">Artificial Intelligence &amp; ML</div>
+            </div>
+          </div>
+          <ul class="service-list">
+            <li><strong>ادغام مدل‌های LLM (AI Integration):</strong> اتصال و کار با APIهای DeepSeek AI و OpenAI در محصولات کاربردی</li>
+            <li><strong>مهندسی پرامپت (Prompting):</strong> طراحی جریان‌های هوشمند تحلیل علائم بالینی و اتوماسیون پاسخ‌گویی</li>
+            <li><strong>داده‌کاوی (Data Mining):</strong> پیش‌پردازش داده‌ها، مدل‌های رگرسیون و دسته‌بندی با Pandas و رسم نمودارهای Matplotlib</li>
+          </ul>
+        </div>
+
+        <!-- 6. DevOps, Containers & Server (SEPARATED PER USER REQUEST #2) -->
+        <div class="service-detail-card">
+          <div class="service-card-top">
+            <div class="service-icon-square"><span class="material-symbols-outlined">cloud_done</span></div>
+            <div class="service-titles">
+              <div class="service-name-fa">دوآپس، کانتینرسازی و سرور</div>
+              <div class="service-name-en">DevOps &amp; Cloud Servers</div>
+            </div>
+          </div>
+          <ul class="service-list">
+            <li><strong>کانتینرسازی Docker:</strong> داکرایز کردن اپلیکیشن‌های فول‌استک و ساخت ایمیج‌های بهینه (Multi-Stage Builds)</li>
+            <li><strong>مدیریت سرور لینوکس:</strong> پیکربندی و استقرار سرویس‌ها در محیط‌های Ubuntu و Debian</li>
+            <li><strong>کنترل نسخه و کلاود:</strong> جریان کار حرفه‌ای Git &amp; GitHub Workflow و استقرار ابری روی Render و GitHub Pages</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SLIDE 7: LET'S WORK TOGETHER! (Closing Slide)
+         ================================================================== -->
+    <section class="slide" id="contact">
+      <div class="css-wave-br-soft"></div>
+      <span class="sparkle" style="top: 38px; left: 54px;">✦</span>
+      <span class="sparkle sky" style="bottom: 130px; left: 140px;">✦</span>
+
+      <div class="slide-inner contact-slide-layout">
+        <div>
+          <h2 class="contact-huge-title">Let's Work<br>Together!</h2>
+          <div class="contact-swoosh-bar"></div>
+          <p class="contact-persian-pitch">
+            آماده همکاری به‌صورت پاره‌وقت، تمام‌وقت یا پروژه‌ای در حوزه‌های طراحی UI/UX، توسعه فول‌استک وب و نرم‌افزار، سئو تکنیکال و راهکارهای هوشمند.
+          </p>
+
+          <div class="traits-mini-row">
+            <span class="trait-tag">✓ خلاقیت و دقت بصری</span>
+            <span class="trait-tag">✓ یادگیری سریع فناوری‌های نوین</span>
+            <span class="trait-tag">✓ روحیه کار تیمی چابک</span>
+            <span class="trait-tag">✓ پایبندی به ددلاین‌ها</span>
+          </div>
+
+          <div class="thank-you-line">
+            <span>THANK YOU FOR WATCHING</span>
+            <span style="color: #e11d48; font-size: 1.15rem;">♥</span>
+          </div>
+        </div>
+
+        <div class="contact-channels-box">
+          <a href="tel:09046020083" class="contact-channel-item">
+            <span class="circle-icon-dark"><span class="material-symbols-outlined" style="font-size:18px;">call</span></span>
+            <div>
+              <span class="channel-label-fa">تلفن تماس مستقیم</span>
+              <span class="channel-val-en">09046020083</span>
+            </div>
+          </a>
+
+          <a href="mailto:mhdds.abbasi@gmail.com" class="contact-channel-item">
+            <span class="circle-icon-dark"><span class="material-symbols-outlined" style="font-size:18px;">mail</span></span>
+            <div>
+              <span class="channel-label-fa">ایمیل</span>
+              <span class="channel-val-en">mhdds.abbasi@gmail.com</span>
+            </div>
+          </a>
+
+          <a href="https://github.com/mhdds-codesign" target="_blank" rel="noopener" class="contact-channel-item">
+            <span class="circle-icon-dark"><span class="material-symbols-outlined" style="font-size:18px;">code</span></span>
+            <div>
+              <span class="channel-label-fa">مخازن کد در گیت‌هاب</span>
+              <span class="channel-val-en">github.com/mhdds-codesign</span>
+            </div>
+          </a>
+
+          <a href="https://t.me/mhdds_abbasi" target="_blank" rel="noopener" class="contact-channel-item">
+            <span class="circle-icon-dark"><span class="material-symbols-outlined" style="font-size:18px;">send</span></span>
+            <div>
+              <span class="channel-label-fa">تلگرام</span>
+              <span class="channel-val-en">@mhdds_abbasi</span>
+            </div>
+          </a>
+
+          <a href="https://mhdds-codesign.github.io/design_portfolio" target="_blank" rel="noopener" class="contact-channel-item">
+            <span class="circle-icon-dark"><span class="material-symbols-outlined" style="font-size:18px;">palette</span></span>
+            <div>
+              <span class="channel-label-fa">پورتفولیو آنلاین دیزاین</span>
+              <span class="channel-val-en">mhdds-codesign.github.io/design_portfolio</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="projModal" onclick="closeModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button class="modal-x" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const PROJECT_DETAILS = {
+      design: {
+        title: "پورتفولیو و گالری تعاملی نمونه‌کارهای طراحی گرافیک",
+        tag: "طراحی گرافیک و برندینگ • پورتفولیو لایو",
+        desc: "سایت اختصاصی نمایش نمونه‌کارهای حرفه‌ای در حوزه هویت بصری، طراحی لوگو، پوسترهای نمایشگاهی، بروشور، اقلام چاپی تبلیغاتی و پروتوتایپ‌های رابط کاربری در Figma و Adobe Suite.",
+        tech: ["Framer", "Figma", "Custom Responsive CSS", "GitHub Pages"],
+        live: "https://mhdds-codesign.github.io/design_portfolio",
+        github: "https://github.com/mhdds-codesign/design_portfolio"
+      },
+      beauty: {
+        title: "سامانه جامع مدیریت و نوبت‌دهی سالن زیبایی",
+        tag: "Full-Stack • لایو روی Render (نیاز به VPN — لود اولیه ۳۰ ثانیه)",
+        desc: "سامانه فول‌استک نوبت‌دهی و مدیریت لاین‌های آرایشی با معماری مدرن Decoupled. دارای احراز هویت دوسطحی (مدیر و مشتری)، تعریف شیفت‌ها، جلوگیری خودکار از تداخل ساعت پرسنل، داشبورد تحلیلی و کانتینرسازی داکر.",
+        tech: ["Vue 3", "FastAPI (Python)", "SQLite & SQLAlchemy", "Pydantic v2", "Persian Alphabet Sort", "Docker"],
+        cred: "🔑 ادمین: admin / admin123  |  مشتری عادی: user / user123",
+        live: "https://beauty-saloon-8tep.onrender.com",
+        github: "https://github.com/mhdds-codesign/beauty_saloon"
+      },
+      curtain: {
+        title: "سامانه مدیریت و فروشگاه آنلاین پرده‌سرای جاهد",
+        tag: "React 18 & Laravel 11 • لایو روی Render (نیاز به VPN — لود اولیه ۳۰ ثانیه)",
+        desc: "سامانه جامع و مدرن معرفی، فروش آنلاین، محاسبه هوشمند متراژ و قیمت پرده و پنل مدیریت ۵ ماژوله یکپارچه با معماری مجزا (Decoupled). دارای سیستم طراحی معماری قوسی، دو تم روشن و تاریک و استقرار کانتینری Docker.",
+        tech: ["React 18", "Tailwind CSS", "Laravel 11 REST API", "MySQL / SQLite", "Docker Multi-Stage"],
+        cred: "🔑 رمز ورود به پنل مدیریت: admin123",
+        live: "https://curtain-shop-6s8p.onrender.com",
+        github: "https://github.com/mhdds-codesign/curtain_shop"
+      },
+      orbitbook: {
+        title: "سامانه فروشگاهی و مدیریت کتابفروشی OrbitBook",
+        tag: "فروشگاهی / Full-Stack • لایو روی Render (نیاز به VPN)",
+        desc: "سامانه فول‌استک تک‌سرویسی فروش کتاب و مدیریت سفارشات با FastAPI و Vue 3. مجهز به مرتب‌سازی الفبایی فارسی ۳۲ حرفی، قیمت‌گذاری به تومان و تاریخ شمسی، داشبورد تحلیل فروش و احراز هویت کوکی سشن.",
+        tech: ["Vue 3", "FastAPI (Python)", "SQLite & SQLAlchemy", "Pydantic v2", "Docker"],
+        live: "https://book-store-qqh0.onrender.com",
+        github: "https://github.com/mhdds-codesign/book_store"
+      },
+      medical: {
+        title: "دستیار هوشمند پزشکی و پایش سلامت با هوش مصنوعی",
+        tag: "هوش مصنوعی و دسکتاپ • برنامه ویندوز پایتون",
+        desc: "نرم‌افزار دسکتاپ پایتون با رابط کاربری گرافیکی PyQt5 جهت پایش شاخص توده بدنی (BMI) با رسم نمودارهای تحلیلی، سیستم یادآور خودکار دارو در پس‌زمینه با QTimer و تحلیل علائم بالینی بیمار با مدل هوش مصنوعی DeepSeek.",
+        tech: ["Python & PyQt5", "DeepSeek AI", "OpenAI SDK & dotenv", "MySQL Stored Procedures", "Matplotlib & Pandas"],
+        github: "https://github.com/mhdds-codesign/medical_system"
+      },
+      icpc: {
+        title: "وب‌سایت رسمی مسابقات برنامه‌نویسی ICPC — دانشگاه بزرگمهر",
+        tag: "پروژه مسابقات کشوری • سامانه فعال دانشگاهی",
+        desc: "طراحی، توسعه و راه‌اندازی پرتال اختصاصی مسابقات معتبر بین‌دانشگاهی برنامه‌نویسی ICPC دانشگاه بزرگمهر قائنات با وردپرس، همراه با ساختار ثبت‌نام آنلاین تیم‌ها، معرفی اسپانسرها و اطلاع‌رسانی زمان‌بندی رویداد.",
+        tech: ["WordPress", "UI/UX Design", "PHP", "Custom Responsive CSS"],
+        live: "https://icpc.buqaen.ac.ir"
+      },
+      ctf: {
+        title: "وب‌سایت رسمی مسابقات فتح پرچم CTF — دانشگاه بزرگمهر",
+        tag: "پروژه مسابقات امنیت شبکه • سامانه فعال دانشگاهی",
+        desc: "طراحی و پیاده‌سازی سامانه مسابقات امنیت سایبری و هک اخلاقی (Capture The Flag) دانشگاه بزرگمهر قائنات با ظاهر سایبرپانک تیره، بخش ثبت‌نام و معرفی قوانین و چالش‌های امنیت شبکه.",
+        tech: ["WordPress", "Cyber Security Theme", "PHP", "Event Management"],
+        live: "https://ctf.buqaen.ac.ir"
+      },
+      clinic: {
+        title: "سامانه مدیریت درمانگاه و خدمات سلامت (Clinic DB)",
+        tag: "PHP 8.2 & MySQL 8.4 • لایو روی Render",
+        desc: "سامانه پایش خدمات سلامت، پرونده الکترونیک بیمار، مدیریت ویزیت و نسخه‌های دارویی. معماری پایگاه‌داده بسیار بهینه‌شده با ۲۴ رویه ذخیره‌شده (Stored Procedures)، کلیدهای خارجی آبشاری و رابط کاربری فارسی SweetAlert2.",
+        tech: ["PHP 8.2", "MySQL 8.4 (24 Stored Procedures)", "SweetAlert2", "Custom CSS & JS", "Docker Container"],
+        live: "https://clinic-db-forms.onrender.com",
+        github: "https://github.com/mhdds-codesign/clinic_DB_forms"
+      },
+      chat: {
+        title: "سامانه چت بلادرنگ آنلاین (Real-Time Chat)",
+        tag: "WebSockets & FastAPI • لایو روی Render",
+        desc: "سیستم پیام‌رسانی آنلاین دوطرفه (Full-Duplex) با پروتکل وب‌سوکت در پایتون. مجهز به ایجاد اتاق‌های خصوصی با رمز عبور، استریم و آپلود امن انواع فایل‌های چندرسانه‌ای (عکس، صوت، ویدیو، اسناد) و استایل Glassmorphism.",
+        tech: ["Python", "WebSockets", "FastAPI", "File Streaming", "Docker"],
+        live: "https://chat-real-time-cyt8.onrender.com",
+        github: "https://github.com/mhdds-codesign/chat_real_time"
+      },
+      tous: {
+        title: "سایت فروشگاهی مصالح‌فروشی توس (وردپرس و ووکامرس)",
+        tag: "فروشگاهی / ووکامرس • غیر فعال",
+        desc: "طراحی، سفارشی‌سازی قالب و راه‌اندازی فروشگاه اینترنتی مصالح ساختمانی با وردپرس و WooCommerce. شامل کاتالوگ آنلاین متریال، استعلام قیمت، سبد خرید بهینه، فرم‌های سفارش و سئو.",
+        tech: ["WordPress", "WooCommerce", "E-Commerce UI", "Payment Gateway", "SEO & Marketing"]
+      },
+      socket: {
+        title: "پیام‌رسان دسکتاپ و انتقال فایل با سوکت‌های TCP",
+        tag: "شبکه و سوکت‌های TCP • برنامه دسکتاپ",
+        desc: "اپلیکیشن چندکاربره چت و انتقال امن فایل‌های باینری تحت شبکه با سوکت‌های خام پایتون و Tkinter GUI. پشتیبانی از چندنخی (Multi-Threading)، تفکیک کامل اتاق‌های گفتگو و انتقال قطعه‌بندی‌شده داده‌ها.",
+        tech: ["Python Socket API", "TCP/IP Network", "Tkinter GUI", "Multi-Threading"],
+        github: "https://github.com/mhdds-codesign/Socket-Chat-App"
+      },
+      datamining: {
+        title: "تحلیل داده‌کاوی عملکرد تحصیلی دانشجویان",
+        tag: "تحلیل داده و مدل‌سازی • متن‌باز گیت‌هاب",
+        desc: "تحقیق و مدل‌سازی آماری داده‌کاوی روی شاخص‌های آموزشی و رفتاری دانشجویان جهت پیش‌بینی نرخ افت و ارتقای تحصیلی با استفاده از الگوریتم‌های هوش مصنوعی و یادگیری ماشین در پایتون.",
+        tech: ["Data Mining", "Machine Learning", "Regression & Classification", "Python"],
+        github: "https://github.com/mhdds-codesign"
+      }
+    };
+
+    function toggleProjects(mode, btn) {
+      document.querySelectorAll('.proj-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.proj-item.extra').forEach(card => {
+        card.style.display = (mode === 'all') ? 'flex' : 'none';
+      });
+    }
+
+    function openModal(id) {
+      const p = PROJECT_DETAILS[id];
+      if (!p) return;
+      const techHtml = p.tech.map(t => `<span class="tech-chip" style="font-size:0.8rem; padding:4px 12px;">${t}</span>`).join('');
+      const credHtml = p.cred ? `<div style="background:var(--pill-bg); padding:10px 14px; border-radius:10px; font-size:0.86rem; font-weight:700; margin:14px 0; color:var(--navy-deep);">${p.cred}</div>` : '';
+      const liveBtn = p.live ? `<a href="${p.live}" target="_blank" rel="noopener" style="background:var(--navy-deep); color:#fff; padding:9px 20px; border-radius:999px; text-decoration:none; font-weight:700; font-size:0.88rem;">مشاهده لایو و آنلاین ↗</a>` : '';
+      const gitBtn = p.github ? `<a href="${p.github}" target="_blank" rel="noopener" style="background:#fff; color:var(--navy-deep); border:1.5px solid var(--navy-deep); padding:9px 20px; border-radius:999px; text-decoration:none; font-weight:700; font-size:0.88rem;">مخزن گیت‌هاب ↗</a>` : '';
+
+      document.getElementById('modalContent').innerHTML = `
+        <div style="font-size:0.82rem; font-weight:700; color:var(--sky-accent); margin-bottom:6px;">${p.tag}</div>
+        <h3 style="font-size:1.45rem; font-weight:900; color:var(--navy-deep); margin-bottom:14px;">${p.title}</h3>
+        <p style="font-size:0.95rem; color:var(--text-body); line-height:1.85;">${p.desc}</p>
+        ${credHtml}
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 22px 0;">${techHtml}</div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">${liveBtn} ${gitBtn}</div>
+      `;
+      document.getElementById('projModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('projModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+
+</body>
+</html>
