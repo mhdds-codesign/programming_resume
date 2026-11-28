@@ -67,6 +67,7 @@
     html {
       scroll-behavior: smooth;
       font-size: 16px;
+      overflow-x: hidden;
     }
 
     body {
@@ -78,6 +79,7 @@
       min-height: 100vh;
       padding: 82px 24px 56px 24px;
       direction: rtl;
+      overflow-x: hidden;
     }
 
     .en {
@@ -1124,24 +1126,30 @@
     }
 
     /* ==========================================================================
-       SLIDE 7: LET'S WORK TOGETHER! (Closing Slide)
+       SLIDE 7: LET'S WORK TOGETHER! (Closing Slide / Footer)
        ========================================================================== */
     .contact-slide-layout {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 44px;
       align-items: center;
+      width: 100%;
+    }
+    .contact-info-col {
+      min-width: 0;
     }
     .contact-huge-title {
       font-family: var(--font-en);
-      font-size: 3.8rem;
+      font-size: clamp(2.3rem, 5.5vw, 3.8rem);
       font-weight: 900;
       color: var(--navy-deep);
-      line-height: 1.02;
+      line-height: 1.05;
       letter-spacing: -1.5px;
+      word-break: break-word;
     }
     .contact-swoosh-bar {
       width: 180px;
+      max-width: 100%;
       height: 5px;
       background: linear-gradient(90deg, var(--navy-deep), var(--sky-accent));
       border-radius: var(--radius-full);
@@ -1152,6 +1160,7 @@
       font-weight: 700;
       color: var(--text-body);
       line-height: 1.8;
+      word-break: break-word;
     }
     .traits-mini-row {
       display: flex;
@@ -1167,6 +1176,7 @@
       border-radius: var(--radius-full);
       font-size: 0.8rem;
       font-weight: 700;
+      white-space: nowrap;
     }
     .thank-you-line {
       font-family: var(--font-en);
@@ -1179,6 +1189,12 @@
       align-items: center;
       gap: 8px;
     }
+    .thank-you-desktop {
+      display: flex;
+    }
+    .thank-you-mobile {
+      display: none;
+    }
 
     .contact-channels-box {
       background: rgba(255, 255, 255, 0.9);
@@ -1189,6 +1205,8 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      min-width: 0;
+      width: 100%;
     }
     .contact-channel-item {
       display: flex;
@@ -1199,16 +1217,27 @@
       padding: 8px 12px;
       border-radius: var(--radius-sm);
       transition: all 0.2s ease;
+      min-width: 0;
     }
-    .contact-channel-item:hover {
-      background: var(--pill-bg);
-      transform: translateX(-4px);
+    @media (hover: hover) {
+      .contact-channel-item:hover {
+        background: var(--pill-bg);
+        transform: translateX(-4px);
+      }
+    }
+    .channel-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
     .channel-label-fa {
       font-size: 0.76rem;
       color: var(--text-muted);
       font-weight: 600;
       display: block;
+      margin-bottom: 2px;
     }
     .channel-val-en {
       font-family: var(--font-en);
@@ -1217,6 +1246,54 @@
       color: var(--navy-deep);
       direction: ltr;
       display: inline-block;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+
+    /* Footer Bottom Meta Bar (Copyright & Back to Top) */
+    .slide-footer-meta {
+      border-top: 1px solid var(--pill-border);
+      margin-top: 32px;
+      padding-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 3;
+      width: 100%;
+    }
+    .footer-copy-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .footer-copy-text strong {
+      color: var(--navy-deep);
+      font-weight: 800;
+    }
+    .footer-back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--pill-border);
+      color: var(--navy-deep);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 2px 8px rgba(15, 37, 77, 0.05);
+      transition: all 0.2s ease;
+    }
+    .footer-back-to-top:hover {
+      background: var(--navy-deep);
+      color: #ffffff;
+      border-color: var(--navy-deep);
+      transform: translateY(-2px);
     }
 
     /* ==========================================================================
@@ -1290,6 +1367,14 @@
         grid-template-columns: 1fr;
         gap: 28px;
       }
+      .thank-you-desktop {
+        display: none;
+      }
+      .thank-you-mobile {
+        display: flex;
+        justify-content: center;
+        margin-top: 8px;
+      }
       .slogan-sidebar {
         border-right: none;
         border-top: 2px solid var(--sky-pale);
@@ -1344,7 +1429,107 @@
         grid-template-columns: 1fr;
       }
       .contact-huge-title {
-        font-size: 2.6rem;
+        font-size: 2.3rem;
+        letter-spacing: -0.8px;
+      }
+      .contact-swoosh-bar {
+        width: 130px;
+        margin: 12px 0 14px 0;
+      }
+      .contact-persian-pitch {
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+      .contact-channels-box {
+        padding: 18px 14px;
+        gap: 12px;
+        border-radius: 16px;
+      }
+      .contact-channel-item {
+        padding: 8px 10px;
+        gap: 10px;
+      }
+      .channel-val-en {
+        font-size: 0.86rem;
+      }
+      .channel-label-fa {
+        font-size: 0.72rem;
+      }
+      .hero-contacts-strip {
+        gap: 8px 10px;
+        padding-top: 14px;
+      }
+      .contact-sep {
+        display: none;
+      }
+      .hero-contact-chip {
+        font-size: 0.82rem;
+        background: rgba(255, 255, 255, 0.75);
+        padding: 4px 12px 4px 6px;
+        border-radius: var(--radius-full);
+        border: 1px solid var(--pill-border);
+      }
+      .hero-contact-chip .circle-icon-dark {
+        width: 28px;
+        height: 28px;
+        font-size: 0.85rem;
+      }
+      .hero-contact-chip .circle-icon-dark .material-symbols-outlined {
+        font-size: 15px !important;
+      }
+      .slide-footer-meta {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        margin-top: 22px;
+        padding-top: 16px;
+      }
+      .footer-copy-text {
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .slide {
+        padding: 24px 16px;
+        border-radius: 16px;
+      }
+      .contact-huge-title {
+        font-size: 1.95rem;
+        letter-spacing: -0.5px;
+      }
+      .contact-persian-pitch {
+        font-size: 0.9rem;
+      }
+      .traits-mini-row {
+        gap: 6px;
+      }
+      .trait-tag {
+        font-size: 0.74rem;
+        padding: 4px 9px;
+      }
+      .contact-channels-box {
+        padding: 14px 10px;
+        gap: 10px;
+      }
+      .contact-channel-item {
+        padding: 8px 6px;
+        gap: 8px;
+      }
+      .contact-channel-item .circle-icon-dark {
+        width: 30px;
+        height: 30px;
+      }
+      .contact-channel-item .circle-icon-dark .material-symbols-outlined {
+        font-size: 16px !important;
+      }
+      .channel-val-en {
+        font-size: 0.79rem;
+      }
+      .thank-you-line {
+        font-size: 0.78rem;
+        letter-spacing: 1px;
       }
     }
 
@@ -2136,15 +2321,15 @@
     </section>
 
     <!-- ==================================================================
-         SLIDE 7: LET'S WORK TOGETHER! (Closing Slide)
+         SLIDE 7: LET'S WORK TOGETHER! (Closing Slide / Footer)
          ================================================================== -->
-    <section class="slide" id="contact">
+    <footer class="slide site-footer-slide" id="contact">
       <div class="css-wave-br-soft"></div>
       <span class="sparkle" style="top: 38px; left: 54px;">✦</span>
       <span class="sparkle sky" style="bottom: 130px; left: 140px;">✦</span>
 
       <div class="slide-inner contact-slide-layout">
-        <div>
+        <div class="contact-info-col">
           <h2 class="contact-huge-title">Let's Work<br>Together!</h2>
           <div class="contact-swoosh-bar"></div>
           <p class="contact-persian-pitch">
@@ -2158,7 +2343,7 @@
             <span class="trait-tag">✓ پایبندی به ددلاین‌ها</span>
           </div>
 
-          <div class="thank-you-line">
+          <div class="thank-you-line thank-you-desktop">
             <span>THANK YOU FOR WATCHING</span>
             <span style="color: #e11d48; font-size: 1.15rem;">♥</span>
           </div>
@@ -2167,7 +2352,7 @@
         <div class="contact-channels-box">
           <a href="tel:09046020083" class="contact-channel-item">
             <span class="circle-icon-dark"><span class="material-symbols-outlined" style="font-size:18px;">call</span></span>
-            <div>
+            <div class="channel-info">
               <span class="channel-label-fa">تلفن تماس مستقیم</span>
               <span class="channel-val-en">09046020083</span>
             </div>
@@ -2175,7 +2360,7 @@
 
           <a href="mailto:mhdds.abbasi@gmail.com" class="contact-channel-item">
             <span class="circle-icon-dark"><span class="material-symbols-outlined" style="font-size:18px;">mail</span></span>
-            <div>
+            <div class="channel-info">
               <span class="channel-label-fa">ایمیل</span>
               <span class="channel-val-en">mhdds.abbasi@gmail.com</span>
             </div>
@@ -2183,7 +2368,7 @@
 
           <a href="https://github.com/mhdds-codesign" target="_blank" rel="noopener" class="contact-channel-item">
             <span class="circle-icon-dark"><span class="material-symbols-outlined" style="font-size:18px;">code</span></span>
-            <div>
+            <div class="channel-info">
               <span class="channel-label-fa">مخازن کد در گیت‌هاب</span>
               <span class="channel-val-en">github.com/mhdds-codesign</span>
             </div>
@@ -2191,7 +2376,7 @@
 
           <a href="https://t.me/mhdds_abbasi" target="_blank" rel="noopener" class="contact-channel-item">
             <span class="circle-icon-dark"><span class="material-symbols-outlined" style="font-size:18px;">send</span></span>
-            <div>
+            <div class="channel-info">
               <span class="channel-label-fa">تلگرام</span>
               <span class="channel-val-en">@mhdds_abbasi</span>
             </div>
@@ -2199,14 +2384,30 @@
 
           <a href="https://mhdds-codesign.github.io/design_portfolio" target="_blank" rel="noopener" class="contact-channel-item">
             <span class="circle-icon-dark"><span class="material-symbols-outlined" style="font-size:18px;">palette</span></span>
-            <div>
+            <div class="channel-info">
               <span class="channel-label-fa">پورتفولیو آنلاین دیزاین</span>
               <span class="channel-val-en">mhdds-codesign.github.io/design_portfolio</span>
             </div>
           </a>
         </div>
+
+        <div class="thank-you-line thank-you-mobile">
+          <span>THANK YOU FOR WATCHING</span>
+          <span style="color: #e11d48; font-size: 1.15rem;">♥</span>
+        </div>
       </div>
-    </section>
+
+      <!-- Footer Bottom Copyright & Back to Top -->
+      <div class="slide-footer-meta">
+        <div class="footer-copy-text">
+          <span>© 2026 تمامی حقوق محفوظ است • طراحی و پیاده‌سازی پورتفولیو توسط <strong>محدثه عباسی</strong></span>
+        </div>
+        <a href="#hero" class="footer-back-to-top">
+          <span>بازگشت به بالا</span>
+          <span class="material-symbols-outlined" style="font-size:16px;">arrow_upward</span>
+        </a>
+      </div>
+    </footer>
 
   </main>
 
